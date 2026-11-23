@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { useAuth } from "@/shared/auth";
 import { useZodForm } from "@/shared/lib";
-import { Button, Input } from "@/shared/ui";
+import { Button, Field, FieldError, FieldGroup, FieldLabel, Input } from "@/shared/ui";
 
 // Keep in sync with the zod schema messages below (each must be a valid i18n key).
 type LoginValidationKey = "auth.login.usernameRequired" | "auth.login.passwordRequired";
@@ -40,24 +40,23 @@ export function LoginPage() {
     <div className="mx-auto max-w-sm p-8">
       <h1 className="mb-6 text-lg font-medium">{t("auth.login.title")}</h1>
       <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-        <label className="flex flex-col gap-1 text-sm">
-          {t("auth.login.username")}
-          <Input {...register("username")} />
-          {errors.username && (
-            <span className="text-destructive">
-              {t(errors.username.message as LoginValidationKey)}
-            </span>
-          )}
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          {t("auth.login.password")}
-          <Input type="password" {...register("password")} />
-          {errors.password && (
-            <span className="text-destructive">
-              {t(errors.password.message as LoginValidationKey)}
-            </span>
-          )}
-        </label>
+        <FieldGroup>
+          <Field data-invalid={!!errors.username}>
+            <FieldLabel htmlFor="username">{t("auth.login.username")}</FieldLabel>
+            <Input id="username" aria-invalid={!!errors.username} {...register("username")} />
+            <FieldError errors={[errors.username]} />
+          </Field>
+          <Field data-invalid={!!errors.password}>
+            <FieldLabel htmlFor="password">{t("auth.login.password")}</FieldLabel>
+            <Input
+              id="password"
+              type="password"
+              aria-invalid={!!errors.password}
+              {...register("password")}
+            />
+            <FieldError errors={[errors.password]} />
+          </Field>
+        </FieldGroup>
         {formError && <p className="text-sm text-destructive">{formError}</p>}
         <Button type="submit" disabled={isSubmitting}>
           {t("auth.login.submit")}

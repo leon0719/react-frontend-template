@@ -9,7 +9,7 @@ vi.mock("@tanstack/react-router", () => ({
 
 import { fakeAuthAdapter, setAuthAdapter, useAuthStore } from "@/shared/auth";
 import { AppLayout } from "./app-layout";
-import { Toaster } from "./toast";
+import { Toaster } from "./sonner";
 
 describe("AppLayout", () => {
   beforeEach(() => {
