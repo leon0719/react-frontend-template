@@ -29,7 +29,7 @@ Never run these yourself — stop and hand the exact command to the user
   default `http://localhost:8000/openapi.json`). Commit the output; Biome skips it.
 
 CI (`.github/workflows/ci.yml`) runs lint:ci + lint:fsd + type-check + test + build; the pre-commit hook
-(simple-git-hooks, installed by `bun install`) runs lint + type-check.
+(simple-git-hooks, installed by `bun install`) runs secretlint on staged files + lint + type-check.
 
 ## Architecture: FSD v2.1 (pages-first)
 

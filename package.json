@@ -21,7 +21,7 @@
     "gen:api": "openapi-typescript ${OPENAPI_URL:-http://localhost:8000/openapi.json} -o src/shared/api/schema.d.ts"
   },
   "simple-git-hooks": {
-    "pre-commit": "bun run lint && bun run type-check"
+    "pre-commit": "git diff --cached --name-only --diff-filter=ACMR -z | xargs -0 -r bunx secretlint && bun run lint && bun run type-check"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -66,6 +66,7 @@
     "@biomejs/biome": "^2.6.8",
     "@feature-sliced/steiger-plugin": "^0.8.2",
     "@rolldown/plugin-babel": "^0.3.1",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.12",
@@ -77,6 +78,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "jsdom": "^31.0.1",
     "openapi-typescript": "^7.13.0",
+    "secretlint": "^14.1.0",
     "shadcn": "^4.23.0",
     "simple-git-hooks": "^2.14.0",
     "steiger": "^0.10.0",
