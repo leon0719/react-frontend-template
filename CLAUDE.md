@@ -106,6 +106,17 @@ primitives, read `docs/platform.md`.
   unverified — never tick something you didn't run.
 - Design and plan documents go in `docs/superpowers/` (gitignored, local only).
 
+## Changelog (update it with every change)
+
+- Every change to app code in `src/` — feature, fix or refactor — updates `src/shared/config/releases.ts` in the **same commit**.
+  Docs-, test- and CI-only changes are exempt.
+- Top entry not yet on `origin/main`: merge into it and adjust its version. Already there: add a new entry on top.
+  Check with `git diff origin/main -- src/shared/config/releases.ts`.
+- New feature → bump the middle number (1.0.0 → 1.1.0); only improvements/fixes → the last one (1.0.0 → 1.0.1).
+  `date` is the release date. The first entry's `version` is the version the site shows; don't write it anywhere else.
+- Text is Traditional Chinese for end users: no technical details, no security-fix details. For changes users can't
+  see (refactor, dependency upgrades) add one plain sentence under `improved`, e.g. 「系統內部維護，操作方式不變」.
+
 ## Git
 
 - Commit format `<type>: <description in Chinese>`; type is one of `feat` / `fix` / `docs` / `style` /

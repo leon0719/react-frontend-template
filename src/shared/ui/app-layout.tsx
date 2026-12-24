@@ -2,6 +2,7 @@ import { Link, Outlet } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useAuth } from "@/shared/auth";
+import { APP_VERSION } from "@/shared/config";
 import { LanguageSwitcher } from "@/shared/i18n";
 import { reportError } from "@/shared/lib";
 import { Button } from "./button";
@@ -43,6 +44,14 @@ export function AppLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
+      <footer className="px-4 py-3 text-center text-xs text-muted-foreground sm:px-6">
+        <Link
+          to="/changelog"
+          className="rounded-sm hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          {t("common.version", { version: APP_VERSION })}
+        </Link>
+      </footer>
     </div>
   );
 }

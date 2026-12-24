@@ -32,6 +32,11 @@ const demoRoute = createRoute({
   path: "/demo",
   component: lazyRouteComponent(() => import("@/pages/demo"), "DemoPage"),
 });
+const changelogRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/changelog",
+  component: lazyRouteComponent(() => import("@/pages/changelog"), "ChangelogPage"),
+});
 const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/login",
@@ -55,7 +60,13 @@ const adminRoute = createRoute({
   component: lazyRouteComponent(() => import("@/pages/admin"), "AdminPage"),
 });
 
-const routeTree = rootRoute.addChildren([homeRoute, demoRoute, loginRoute, adminRoute]);
+const routeTree = rootRoute.addChildren([
+  homeRoute,
+  demoRoute,
+  changelogRoute,
+  loginRoute,
+  adminRoute,
+]);
 
 export function createAppRouter(options?: { history?: RouterHistory }) {
   return createRouter({

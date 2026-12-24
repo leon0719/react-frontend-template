@@ -4,10 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@tanstack/react-router", () => ({
   Outlet: () => <div>outlet</div>,
-  Link: ({ children }: { children: React.ReactNode }) => <a href="/">{children}</a>,
+  Link: ({ children, to }: { children: React.ReactNode; to: string }) => (
+    <a href={to}>{children}</a>
+  ),
 }));
 
 import { fakeAuthAdapter, setAuthAdapter, useAuthStore } from "@/shared/auth";
+import { APP_VERSION } from "@/shared/config";
 import { AppLayout } from "./app-layout";
 import { Toaster } from "./sonner";
 
@@ -34,6 +37,12 @@ describe("AppLayout", () => {
     render(<AppLayout />);
     expect(screen.getByText("admin")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /logout|登出/i })).toBeInTheDocument();
+  });
+
+  it("shows the app version linking to the changelog", () => {
+    render(<AppLayout />);
+    const link = screen.getByRole("link", { name: `更新紀錄 v${APP_VERSION}` });
+    expect(link).toHaveAttribute("href", "/changelog");
   });
 
   it("hides the logout button when not authenticated", () => {
